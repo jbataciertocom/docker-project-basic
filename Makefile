@@ -1,6 +1,9 @@
 up:
 	docker compose up -d --build
 
+start:
+	docker compose up -d
+
 down:
 	docker compose down
 
