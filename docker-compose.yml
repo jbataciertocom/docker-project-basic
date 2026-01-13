@@ -1,12 +1,12 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: basic-mysql
+    container_name: ${DB_HOST}
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: Test1
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
     ports:
-      - "3306:3306"
+      - "${DB_PORT}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     restart: unless-stopped
@@ -15,14 +15,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: basic-php
+    container_name: ${PHP_CONTAINER}
     volumes:
        - ./:/var/www/html
        - ./xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
     depends_on:
       - mysql
     ports:
-      - "9000:9000"
+      - "${PHP_PORT}:9000"
 
 volumes:
   mysql_data:
